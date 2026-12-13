@@ -1,0 +1,16 @@
+{
+  "note": "全部为虚构演示数据：企业、节目、嘉宾均为示例，不含真实企业与真实个人信息",
+  "period": "示例统计周期：两个自然月",
+  "episodes": [
+    {"episode_id": "EP-001", "guest_company": "北辰智造（虚构）", "guest_type": "member", "published_month": 1, "audio_plays": 1840, "site_uv": 520, "wechat_reads": 960, "form_submits": 34, "valid_submits": 26, "leads": 17, "receptions": 7, "ai_draft_first_pass": 1, "authorized": 1, "transcript_archived": 1},
+    {"episode_id": "EP-002", "guest_company": "云栖生物（虚构）", "guest_type": "member", "published_month": 1, "audio_plays": 1220, "site_uv": 310, "wechat_reads": 640, "form_submits": 21, "valid_submits": 15, "leads": 9, "receptions": 4, "ai_draft_first_pass": 0, "authorized": 1, "transcript_archived": 1},
+    {"episode_id": "EP-003", "guest_company": "澄海新材（虚构）", "guest_type": "external", "published_month": 1, "audio_plays": 980, "site_uv": 240, "wechat_reads": 410, "form_submits": 12, "valid_submits": 9, "leads": 5, "receptions": 2, "ai_draft_first_pass": 1, "authorized": 1, "transcript_archived": 1},
+    {"episode_id": "EP-004", "guest_company": "和光教育（虚构）", "guest_type": "member", "published_month": 2, "audio_plays": 2050, "site_uv": 610, "wechat_reads": 1180, "form_submits": 41, "valid_submits": 32, "leads": 22, "receptions": 9, "ai_draft_first_pass": 1, "authorized": 1, "transcript_archived": 1},
+    {"episode_id": "EP-005", "guest_company": "青岚数科（虚构）", "guest_type": "member", "published_month": 2, "audio_plays": 1430, "site_uv": 380, "wechat_reads": 720, "form_submits": 26, "valid_submits": 19, "leads": 11, "receptions": 5, "ai_draft_first_pass": 0, "authorized": 1, "transcript_archived": 1},
+    {"episode_id": "EP-006", "guest_company": "南屿供应链（虚构）", "guest_type": "external", "published_month": 2, "audio_plays": 760, "site_uv": 190, "wechat_reads": 330, "form_submits": 9, "valid_submits": 6, "leads": 3, "receptions": 1, "ai_draft_first_pass": 1, "authorized": 1, "transcript_archived": 0}
+  ],
+  "notes": [
+    "EP-006 为文字稿未入库的对照样本，用于验证 F12 的分母口径；全部样本均已签授权",
+    "所有计数为示例值，仅用于验证公式可执行，不代表任何真实业务量"
+  ]
+}

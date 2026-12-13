@@ -1,0 +1,150 @@
+%% 由 src/podcast_swimlane/emit_mermaid.py 从 model.py 生成，请勿手改
+%% 本图与 diagram/podcast-swimlane.drawio、SVG/PNG/PDF 共用同一模型；
+%% Mermaid 自动布局不分阶段带，逐格排布请见 PNG/SVG/PDF
+flowchart LR
+  %% 创始人播客生产发布与听众转化流程泳道图（r1）
+  %% S1-BP-018 · 7 条岗位泳道 · 29 个步骤 · 2 个排他网关 · 10 个节目状态 · 2 个定时事件 · 1 个子流程
+
+  subgraph LANE_M[" 内容负责人（制片） "]
+    direction TB
+    M1("M1 立项：<br/>制片立项单")
+    M2("M2 录制前准备<br/>提纲·问题清单")
+    M3("M3 录制<br/>主持与录音")
+    M4("M4 内容负责人<br/>校对")
+  end
+
+  subgraph LANE_O[" 运营 "]
+    direction TB
+    ST(("起点<br/>选题来源触发"))
+    O1("O1 选题卡<br/>采集与录入")
+    O2("O2 评审会材料<br/>与排期")
+    O3("O3 后期剪辑<br/>与混音")
+    O4("O4 多平台发布<br/>状态＝已发布")
+    O5("O5 文字稿与标签<br/>入知识库")
+    O6("O6 引导语与<br/>报名入口生效确认")
+    O7(["O7 定时数据回收<br/>T+7 天"])
+    O8(["O8 定时回收与归档<br/>T+30 天·状态＝已下架"])
+    ED((("终点<br/>发布后 30 天回收完成")))
+  end
+
+  subgraph LANE_S[" 会员经理 "]
+    direction TB
+    S1("S1 嘉宾候选<br/>盘点")
+    S2("S2 嘉宾邀约<br/>状态＝邀约中")
+    S3("S3 录音与发布<br/>授权签署")
+    S4("S4 留资线索<br/>初筛与归属")
+  end
+
+  subgraph LANE_G[" 嘉宾（会员企业代表／外部嘉宾） "]
+    direction TB
+    G1("G1 档期与<br/>背景资料确认")
+    G2("G2 录制参与<br/>本人或授权代表")
+    G3{"G3 嘉宾审阅并删敏<br/>◆排他网关 2：同意／要求修改"}
+  end
+
+  subgraph LANE_A[" 管理层 "]
+    direction TB
+    A1{"A1 月度选题评审<br/>◆排他网关 1：立项／搁置"}
+    A2("A2 对外表述<br/>终审")
+  end
+
+  subgraph LANE_I[" 员工 AI 助手 "]
+    direction TB
+    I1("I1 转写与<br/>章节时间轴")
+    I2("I2 shownotes<br/>与金句卡草稿")
+    N1("AI 草稿不得<br/>直接对外发送")
+  end
+
+  subgraph LANE_P[" 会员空间平台 "]
+    direction TB
+    P1("P1 选题池登记<br/>状态＝选题中")
+    P2("P2 复核队列<br/>（稿件待复核）")
+    P3("P3 发布排期<br/>状态＝已排期")
+    P4("P4 官网／小程序<br/>留资表单")
+    P5("P5 线索写入<br/>招商线索表")
+    SP1[["SP1 子流程<br/>招商接待与参观流程"]]
+  end
+
+  ST --> O1
+  O1 -->|录入选题卡| P1
+  P1 -->|当月候选| O2
+  O2 -->|评审包| A1
+  A1 -->|立项| M1
+  A1 -.->|搁置·回池| P1
+  M1 -->|立项单| S1
+  S1 -->|候选名单| S2
+  S2 -->|有意向| S3
+  S3 -->|授权已签| G1
+  G1 -->|档期与资料| M2
+  M2 -->|提纲就绪| M3
+  M2 -->|到场参与| G2
+  M3 -->|录制完成| O3
+  G2 -->|素材确认| O3
+  O3 -->|音频与场记| I1
+  I1 -->|文字稿初稿| I2
+  I1 -->|文字稿入队| P2
+  I2 -->|草稿入队| P2
+  P2 -.->|不得直接对外发送| N1
+  P2 -->|待复核| M4
+  M4 -->|送审稿| G3
+  G3 -->|同意·涉及对外表述| A2
+  G3 -.->|同意·不涉及| P3
+  G3 -.->|要求修改·退回| M4
+  A2 -->|终审通过| P3
+  P3 -->|到点发布| O4
+  O4 -->|发布完成| O5
+  O5 -->|文字稿入库| O6
+  O6 -->|报名入口就位| P4
+  P4 -->|留资提交| S4
+  S4 -->|有效线索| P5
+  P5 -->|子流程移交| SP1
+  O4 -.->|定时 T+7 天| O7
+  O4 -.->|定时 T+30 天| O8
+  O7 -.->|继续跟踪| O8
+  O8 -->|回收完成| ED
+
+classDef content fill:#FFF3E0,stroke:#C77700,color:#102A43
+classDef ops fill:#E8F5E9,stroke:#2E7D32,color:#102A43
+classDef member fill:#F3E5F5,stroke:#6A1B9A,color:#102A43
+classDef guest fill:#FCE4EC,stroke:#AD1457,color:#102A43
+classDef mgmt fill:#E0F2F1,stroke:#00695C,color:#102A43
+classDef ai fill:#FFFDE7,stroke:#F9A825,color:#102A43
+classDef platform fill:#ECEFF1,stroke:#455A64,color:#102A43
+classDef gateway fill:#FFF59D,stroke:#F57F17,color:#3E2723,stroke-width:2px
+classDef queue fill:#FFE0B2,stroke:#D84315,color:#3E2723,stroke-width:2px
+classDef timer fill:#EFEBE9,stroke:#6D4C41,color:#3E2723,stroke-dasharray:4 3
+classDef sub fill:#E1F5FE,stroke:#0277BD,color:#012A4A,stroke-width:2px
+classDef startend fill:#C8E6C9,stroke:#2E7D32,color:#102A43
+classDef note fill:#FFFDE7,stroke:#D84315,color:#3E2723,stroke-dasharray:2 2
+class ST startend
+class O1 ops
+class P1 platform
+class O2 ops
+class A1 gateway
+class M1 content
+class S1 member
+class S2 member
+class S3 member
+class G1 guest
+class M2 content
+class M3 content
+class G2 guest
+class O3 ops
+class I1 ai
+class I2 ai
+class P2 queue
+class M4 content
+class G3 gateway
+class A2 mgmt
+class P3 platform
+class O4 ops
+class O5 ops
+class O6 ops
+class P4 platform
+class S4 member
+class P5 platform
+class SP1 sub
+class O7 timer
+class O8 timer
+class N1 note
+class ED startend
