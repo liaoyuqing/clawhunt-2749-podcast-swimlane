@@ -5,8 +5,8 @@
 | 要求 | 交付件 | 是否存在 |
 |---|---|---|
 | drawio | `diagram/podcast-swimlane.drawio`（29021 字节，mxGraphModel 纯 XML） | 是 |
-| PNG | `diagram/podcast-swimlane.png`（341916 字节） | 是 |
-| PDF | `diagram/podcast-swimlane.pdf`（180299 字节） | 是 |
+| PNG | `diagram/podcast-swimlane.png`（344479 字节，2639×2179 像素） | 是 |
+| PDF | `diagram/podcast-swimlane.pdf`（180307 字节） | 是 |
 | 步骤说明表 | `docs/03-step-io.md`（9795 字节，29 行步骤 + 输入/输出/承接系统/交接说明/验收条款） | 是 |
 | 节目状态枚举表 | `docs/04-program-states.md`（2204 字节，10 状态 + 16 条迁移） | 是 |
 | 嘉宾授权要点清单 | `docs/06-guest-authorization.md`（2945 字节，10 条判定） | 是 |
@@ -27,8 +27,8 @@
 |---|---|---|
 | `python scripts/check_model.py` | 7/32/29/2/37/10/12，problems 0 | `evidence/01-check-model.log` |
 | `python scripts/build_artifacts.py` | 图 5 件 + 文档 6 件全部写出 | `evidence/02-build-artifacts.log` |
-| `python -m pytest -v` | 31 passed | `evidence/04-pytest.log` |
-| `python -m podcast_swimlane.funnel data/funnel_fixture.json` | 12 个指标全部复算 | `evidence/05-funnel.log` |
+| `python -m pytest` | 31 passed | `evidence/04-pytest.log` |
+| `python src/podcast_swimlane/funnel.py data/funnel_fixture.json` | 12 个指标全部复算 | `evidence/05-funnel.log` |
 | `python scripts/trace_ac.py` | 4 条 AC 证据齐 | `evidence/07-ac-trace.log` |
 
 ## 四、仓库卫生

@@ -1,6 +1,6 @@
 {
   "note": "全部为虚构演示数据：企业、节目、嘉宾均为示例，不含真实企业与真实个人信息",
-  "period": "示例统计周期：两个自然月",
+  "period": "两个自然月（虚构样本）",
   "episodes": [
     {"episode_id": "EP-001", "guest_company": "北辰智造（虚构）", "guest_type": "member", "published_month": 1, "audio_plays": 1840, "site_uv": 520, "wechat_reads": 960, "form_submits": 34, "valid_submits": 26, "leads": 17, "receptions": 7, "ai_draft_first_pass": 1, "authorized": 1, "transcript_archived": 1},
     {"episode_id": "EP-002", "guest_company": "云栖生物（虚构）", "guest_type": "member", "published_month": 1, "audio_plays": 1220, "site_uv": 310, "wechat_reads": 640, "form_submits": 21, "valid_submits": 15, "leads": 9, "receptions": 4, "ai_draft_first_pass": 0, "authorized": 1, "transcript_archived": 1},

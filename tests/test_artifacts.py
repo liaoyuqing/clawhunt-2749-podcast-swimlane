@@ -93,6 +93,9 @@ def test_metrics_doc_lists_twelve_metrics_with_values():
         assert "| F" + str(index) + " |" in text
     assert "74.8%" in text
     assert "83.3%" in text
+    # 非比率指标按单位显示，不能乘 100 变成 300.0% / 2383.3%
+    assert "3.0 期/月" in text
+    assert "23.8 条/期" in text
 
 
 def test_verification_doc_lists_commands():

@@ -5,7 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import funnel
-from .model import LANES, METRICS, NODES, STAGES, STATES, STEP_KINDS, FOOTER, TITLE, VERSION
+from .model import EDGES, LANES, METRICS, NODES, STAGES, STATES, STEP_KINDS, FOOTER, TITLE, VERSION
 
 LANE_NAME = {lane.key: lane.name for lane in LANES}
 LANE_ORDER = [lane.key for lane in LANES]
@@ -125,16 +125,20 @@ def metrics_doc() -> str:
     for mid in sorted(result, key=lambda key: int(key[1:])):
         item = result[mid]
         den = "—" if item["den"] is None else str(item["den"])
-        if item["den"] is None:
+        if item["unit"] == "比率":
+            shown = "—" if item["value"] is None else format(item["value"] * 100, ".1f") + "%"
+        elif item["den"] is None:
             shown = str(item["value"]) + " " + item["unit"]
         else:
-            shown = "" if item["value"] is None else format(item["value"] * 100, ".1f") + "%"
+            # 非比率的分母指标（F1 期/月、F9 条/期）按数值加单位显示，不能乘 100
+            shown = "—" if item["value"] is None else format(item["value"], ".1f") + " " + item["unit"]
         lines.append("| " + mid + " | " + _cell(item["name"]) + " | " + str(item["num"]) + " | " + den + " | " + shown + " |")
     lines.append("")
     lines.append("## 计算命令")
     lines.append("")
     lines.append("```")
-    lines.append("python -m podcast_swimlane.funnel")
+    lines.append("# 仓库根目录执行；直接按路径跑脚本，不依赖 PYTHONPATH")
+    lines.append("python src/podcast_swimlane/funnel.py data/funnel_fixture.json")
     lines.append("```")
     lines.append("")
     return chr(10).join(lines)
@@ -150,7 +154,7 @@ def verification_doc() -> str:
         ("python scripts/check_model.py", "模型规模与自检", "problems: 0，退出码 0"),
         ("python scripts/build_artifacts.py", "生成 Mermaid、drawio、SVG/PNG/PDF 与文档表格", "逐行打印文件名与字节数"),
         ("python -m pytest -q", "模型、制品、指标一致性测试", "全部通过，无 failed"),
-        ("python -m podcast_swimlane.funnel", "漏斗指标计算", "F1 至 F12 一行一项"),
+        ("python src/podcast_swimlane/funnel.py data/funnel_fixture.json", "漏斗指标计算", "F1 至 F12 一行一项"),
     ]
     for command, action, expect in rows:
         lines.append("| `" + command + "` | " + action + " | " + expect + " |")
@@ -166,7 +170,9 @@ def revisions_doc() -> str:
     lines = ["# 修订记录与开放项", ""]
     lines.append("| 版本 | 日期 | 变更 | 来源 |")
     lines.append("|---|---|---|---|")
-    lines.append("| r1 | 订单交付首版 | 建立 7 泳道、7 阶段、33 节点、36 条连线、10 个状态、12 个漏斗指标 | 订单原文与统一技术约定 |")
+    lines.append("| r1 | 订单交付首版 | 建立 " + str(len(LANES)) + " 泳道、" + str(len(STAGES)) + " 阶段、"
+                 + str(len(NODES)) + " 节点、" + str(len(EDGES)) + " 条连线、"
+                 + str(len(STATES)) + " 个状态、" + str(len(METRICS)) + " 个漏斗指标 | 订单原文与统一技术约定 |")
     lines.append("")
     lines.append("## 开放项")
     lines.append("")

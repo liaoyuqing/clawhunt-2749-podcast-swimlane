@@ -48,13 +48,13 @@ python scripts/build_artifacts.py
 python scripts/list_artifacts.py
 ```
 
-`evidence/03-artifact-files.log` 记录各文件字节数：mmd 4840、drawio 29021、svg 471223、
-png 341916、pdf 180299；六份生成文档 705–9795 字节；mmd 共 150 行。
+`evidence/03-artifact-files.log` 记录各文件字节数：mmd 4840、drawio 29021、
+svg 471184、png 344479（2639×2179 像素）、pdf 180307；六份生成文档 705–9795 字节；mmd 共 150 行。
 
 ### 4. 测试
 
 ```bash
-python -m pytest -v
+python -m pytest
 ```
 
 预期（`evidence/04-pytest.log` 末行）：`31 passed`。三组测试覆盖：
@@ -66,7 +66,7 @@ python -m pytest -v
 ### 5. 漏斗复算
 
 ```bash
-python -m podcast_swimlane.funnel data/funnel_fixture.json
+python src/podcast_swimlane/funnel.py data/funnel_fixture.json
 ```
 
 预期（`evidence/05-funnel.log`）：F1 6/2 = 3.0 期/月、F2 14770 次、F3 2250 UV、F4 143 条、

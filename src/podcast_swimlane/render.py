@@ -35,7 +35,7 @@ BOX_W = 1.06
 BOX_H = 0.66
 TOP = 1.55
 BAND_GAP = 1.32
-MAX_COL = 13
+MAX_COL = max(node.col for node in NODES)
 DPI = 110
 
 LANE_STYLE = {
@@ -108,7 +108,8 @@ def geometry() -> dict:
 
 
 def figure_width() -> float:
-    return HEADER_W + MAX_COL * COLW + 0.20
+    # 最右一列也要完整落在画布内，否则 I2 等末列节点会被 xlim 裁掉
+    return HEADER_W + (MAX_COL + 1) * COLW + 0.20
 
 
 def figure_height() -> float:
